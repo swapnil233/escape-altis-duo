@@ -122,6 +122,7 @@ Villages hold at most two squads, where co10 adds more the larger the village is
 ## Bugs of co10 fixed here
 
 - Enemies were four to five times as accurate on your second visit to a place, whatever the lobby setting.
+- Prison guards and the gunners of fixed guns never followed the lobby setting at all.
 - Squads on your trail were deleted about 900 m from their village.
 - The main army never patrolled villages.
 - A squad that had been sent into a building could freeze later, in the middle of a hunt.
@@ -131,6 +132,8 @@ Villages hold at most two squads, where co10 adds more the larger the village is
 - One piece of intel could be spent twice on the same place.
 - Roadblocks on dead-end roads were left half built, and the roadblock settings did nothing.
 - Traps could hang the game far out at sea.
+- Smoke or flares used by the enemy near the extraction point could call the pickup.
+- Support vehicles, traffic and gun crews near a mortar or jet strike were ordered to patrol like a squad on foot.
 
 ## Performance and code
 
@@ -139,7 +142,7 @@ Villages hold at most two squads, where co10 adds more the larger the village is
 - **Faster start:** without mods, ammo depots are ready in about 1.5 seconds instead of 5.
 - **Frame rate:** not compared, so we make no claim about it.
 - **Building:** `build.py` runs on Mac, Windows and Linux. co10's `compile.py` is made for Windows.
-- **Testing:** `Tests/run.sh` has 16 test scenarios that run in the real game, all but one of them automatic. co10 has no automatic tests.
+- **Testing:** `Tests/run.sh` has 17 test scenarios that run in the real game, all but one of them automatic. co10 has no automatic tests.
 
 ## Limits of this fork
 

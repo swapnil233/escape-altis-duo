@@ -40,10 +40,11 @@ This is the short version. [DIFFERENCES.md](DIFFERENCES.md) compares the two poi
 
 **Old bugs are fixed.** These came with co10's version:
 
-- Enemies were four to five times as accurate when you came back to a place. Their aim now always follows the lobby setting.
+- Prison guards and the gunners of fixed guns ignored the lobby setting for skill, and so did everybody when you came back to a place. They were several times as accurate. Aim now always follows the setting.
 - Squads on your trail vanished when you got about 900 m away from their village. Now they keep coming.
 - The main army never patrolled villages, only the local forces did.
 - Civilians ignored shots or ran towards them, never managed to report war criminals, and counted as your victims when the enemy killed them.
+- Enemy smoke or flares near the extraction point could call the pickup before you got there.
 - Escaping with a war crime record could still end as a normal win.
 
 All the numbers are in `Code/duo_config.sqf`.
