@@ -83,6 +83,57 @@ A3E_EvacHeli1 = nil;
 sleep 3;
 (format ["smoke thrown by an enemy: extraction called=%1 (false)", !isNil "A3E_EvacHeli1"]) call DUO_test_note;
 
+// --- A shout does not travel from squad to squad ---
+call DUO_test_clearArea;
+private _callers = [_side, _airfield getPos [200, 0], 4] call DUO_test_spawnSquad;
+private _called = [_side, _airfield getPos [400, 0], 4] call DUO_test_spawnSquad;
+private _farAway = [_side, _airfield getPos [600, 0], 4] call DUO_test_spawnSquad;
+private _wasCalled = {
+	params ["_squad"];
+	(_squad getVariable ["DUO_calledUntil", 0]) > time
+};
+isNil {
+	[_callers, player] call DUO_fnc_shoutForHelp;
+	[_called, player] call DUO_fnc_shoutForHelp;
+};
+(format ["shout: squad 200 m away comes=%1 (true), squad 200 m behind it comes too=%2 (false)", [_called] call _wasCalled, [_farAway] call _wasCalled]) call DUO_test_note;
+
+// --- Placed charges are heard when they explode, however late, and not when they are picked up ---
+call DUO_test_clearArea;
+DUO_test_noises = [];
+private _reactToNoise = DUO_fnc_reactToNoise;
+DUO_fnc_reactToNoise = {
+	DUO_test_noises pushBack _this;
+};
+private _placeCharge = {
+	params ["_place"];
+	private _charge = objNull;
+	if (isClass (configFile >> "CfgPatches" >> "ace_explosives")) then {
+		_charge = [player, _place, 0, "DemoCharge_Remote_Mag", "Command", []] call ace_explosives_fnc_placeExplosive;
+	} else {
+		_charge = "DemoCharge_Remote_Ammo" createVehicle _place;
+		[player, "Put", "", "", "DemoCharge_Remote_Ammo", "", _charge] call DUO_fnc_onFired;
+	};
+	_charge
+};
+private _chargePlace = _airfield getPos [80, 90];
+private _explodingCharge = [_chargePlace] call _placeCharge;
+private _removedCharge = [_airfield getPos [80, 270]] call _placeCharge;
+setAccTime 4;
+sleep 35;
+setAccTime 1;
+deleteVehicle _removedCharge;
+sleep 1;
+private _noisesAfterRemoval = count DUO_test_noises;
+triggerAmmo _explodingCharge;
+sleep 2;
+private _noiseDistance = -1;
+if (DUO_test_noises isNotEqualTo []) then {
+	_noiseDistance = round (((DUO_test_noises # 0) # 0) distance2D _chargePlace);
+};
+(format ["charges: heard after one was removed=%1 (0), after the other exploded 35 s later=%2 (1), %3 m from where it lay (about 0)", _noisesAfterRemoval, count DUO_test_noises, _noiseDistance]) call DUO_test_note;
+DUO_fnc_reactToNoise = _reactToNoise;
+
 // --- Squads run from their own strike, and a new report does not send them back ---
 call DUO_test_clearArea;
 [DUO_test_headquarters, _airfield, 30, "SIGHT"] call DUO_fnc_reportContact;
