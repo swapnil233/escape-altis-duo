@@ -81,6 +81,8 @@ waitUntil {
 };
 
 // --- Places and enemies ---
+// Goes first, because the gunners of the places need the skill levels from duo_config.sqf
+call DUO_fnc_init;
 [] spawn {
 	call A3E_fnc_createComCenters;
 	call A3E_fnc_createMotorPools;
@@ -88,7 +90,6 @@ waitUntil {
 	call A3E_fnc_createMortarSites;
 	call A3E_fnc_createCrashSites;
 };
-call DUO_fnc_init;
 call A3E_fnc_SearchLeaderInit;
 [] spawn A3E_fnc_initVillages;
 call A3E_fnc_initTraps;
