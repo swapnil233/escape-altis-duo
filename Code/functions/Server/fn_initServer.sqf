@@ -4,7 +4,6 @@ if (!isServer) exitWith {};
 
 call A3E_fnc_parameterInit;
 call compile preprocessFileLineNumbers "Island\PatrolBoatMarkers.sqf";
-execVM "Scripts\spawnPatrolBoats.sqf";
 
 // --- Debug ---
 A3E_Debug = A3E_Param_Debug != 0 || {missionNamespace getVariable ["a3e_debug_overwrite", false]} || {is3DENPreview};
@@ -102,6 +101,7 @@ private _guardGroups = [A3E_StartPos, _backpack] call A3E_fnc_createPrisonGuards
 ["A3E_fnc_AmbientPatrols"] call A3E_fnc_Chronos_Register;
 ["A3E_fnc_MilitaryTraffic"] call A3E_fnc_Chronos_Register;
 ["A3E_fnc_CivilianCommuters"] call A3E_fnc_Chronos_Register;
+["DUO_fnc_patrolBoats"] call A3E_fnc_Chronos_Register;
 ["A3E_fnc_TrackGroup_Update"] call A3E_fnc_Chronos_Register;
 
 // War crimes are forgotten slowly, but never completely

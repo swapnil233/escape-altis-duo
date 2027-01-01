@@ -5,6 +5,5 @@ params ["_headquarters", "_types"];
 if (!DUO_isWarTorn) exitWith {_types};
 private _sides = _headquarters get "sides";
 _types select {
-	private _sideNumber = getNumber (configFile >> "CfgVehicles" >> _x >> "side");
-	([east, west, independent, civilian] param [_sideNumber, sideUnknown]) in _sides
+	([_x] call DUO_fnc_sideOfType) in _sides
 }

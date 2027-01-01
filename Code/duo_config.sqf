@@ -8,6 +8,8 @@ DUO_scaledSettings = [
 	// Name                          2 players  10 players
 	["A3E_MaxAmbientAIGroups",       6,         12],     // roaming squads
 	["A3E_MaxMilitaryTrafficGroups", 2,         4],      // military vehicles on the roads
+	["DUO_maxPatrolBoats",           1,         2],      // armed boats off the coast
+	["DUO_patrolBoatPause",          900,       450],    // seconds between two new patrol boats
 	["DUO_maxInfantry",              36,        90],     // no roaming squad spawns above this many enemies within 2 km
 	["DUO_quietAfterFight",          240,       60],     // seconds without new roaming squads after a fight
 	["DUO_armorGrace",               1200,      600],    // seconds before armour may roam if nobody carries a launcher
@@ -25,6 +27,8 @@ call DUO_fnc_scaleToPlayers;
 DUO_maxVillageSquads = 2;
 A3E_MinSpawnCircleDistance = 900;
 A3E_MaxSpawnCircleDistance = 1500;
+DUO_patrolBoatDistance = [1000, 1600]; // metres between players and a new patrol boat, which also has to be out of sight
+DUO_patrolBoatDepth = 3;               // metres of water that patrol boats look for
 
 // --- Shared picture of the players ----------------------------------------------------
 DUO_contactLifetime = 420;             // seconds until an old sighting is forgotten
