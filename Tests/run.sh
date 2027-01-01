@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Runs the automatic scenario in the real game on a Mac and prints what happened.
-#   Tests/run.sh [vanilla|rhs] [all|fight|down|scale|support|vehicles|routine|zones|civilians|extraction|world|health|edges|war|clash|battles|host] [extra Arma arguments, e.g. -mod=...]
+#   Tests/run.sh [vanilla|rhs] [all|fight|down|scale|support|vehicles|routine|zones|civilians|extraction|world|health|edges|boats|war|clash|battles|host] [extra Arma arguments, e.g. -mod=...]
 # The Mac port writes no .rpt, so results travel through the player profile.
 # Your profile and graphics settings are copied first and put back afterwards.
 set -u

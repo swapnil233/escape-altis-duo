@@ -66,6 +66,7 @@ Tests/run.sh rhs fight "-mod=@cba;@ace;@rhsafrf;@rhsusaf;@rhsgref;@rhssaf"
 | `world` | Start-up time, how camps are spread out, what the crates hold |
 | `health` | Whether scripts, triggers or groups pile up over ten minutes of play |
 | `edges` | Ambush times, own strikes, the coast, aircraft, interrupted radio calls, stranded support, aim of guards and gunners. Every line says what to expect |
+| `boats` | Patrol boats: whether every area has water, where they appear, who is on board, whether they keep moving, when they go away |
 | `war` | War-torn mode: which army knows what, bodies and noise, gun crews, support and strikes of each army |
 | `clash` | War-torn mode: squads that meet, an ordered attack, a player between both armies |
 | `battles` | War-torn mode over twelve minutes: how often and how near the armies meet, and that nobody blames the players |

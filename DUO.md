@@ -22,6 +22,8 @@ This is the short version. [DIFFERENCES.md](DIFFERENCES.md) compares the two poi
 - Now and then an aircraft passes on a routine flight, or a civilian car turns out to be full of enemies.
 - Nobody reports a player who is down.
 
+**An armed patrol boat may be off the coast.** Its crew calls in what it sees, like any squad. Two players meet one at a time, with at least a quarter of an hour between two new ones. Larger teams can meet two, and sooner.
+
 **Squads fight as squads.** Part of a squad pins you while the rest goes round the side that hides them best. Small squads team up. A beaten squad throws smoke, falls back and joins another.
 
 **Clever does not mean deadly.** Aim and tactics are set separately, so a higher difficulty does not turn everyone into a sniper.

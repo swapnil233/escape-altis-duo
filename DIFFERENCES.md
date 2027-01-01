@@ -21,7 +21,7 @@ Compared with co10's `master` at commit `f006a4c` (21 December 2026). "co10" bel
 
 ## What stays the same
 
-The mission itself: break out of the prison, find a map, hack a communications centre, reach the extraction point and call for pickup with smoke. Ammo depots, motor pools, mortar sites, crash sites, roadblocks, patrol boats, intel, traps, civilians, weather and local statistics are all still there.
+The mission itself: break out of the prison, find a map, hack a communications centre, reach the extraction point and call for pickup with smoke. Ammo depots, motor pools, mortar sites, crash sites, roadblocks, intel, traps, civilians, weather and local statistics are all still there.
 
 ## How the enemy finds you
 
@@ -100,6 +100,7 @@ Both versions match squad size to the team by default. co10 keeps everything els
 |---|---|---|---|
 | Roaming squads | 15 | 6 | 12 |
 | Military vehicles on the roads | 3 | 2 | 4 |
+| Patrol boats off the coast | One per area, but none on Altis | 1 | 2 |
 | Squads hunting at once | No fixed limit | 3 | 7 |
 | Places the enemy keeps track of | No limit | 3 | 5 |
 | Support at once | No limit | 1 | 3 |
@@ -132,6 +133,7 @@ Villages hold at most two squads, where co10 adds more the larger the village is
 - One piece of intel could be spent twice on the same place.
 - Roadblocks on dead-end roads were left half built, and the roadblock settings did nothing.
 - Traps could hang the game far out at sea.
+- Patrol boats never appeared on Altis, because the script skipped all 43 areas there. Now they do. They appear out of sight, with soldiers only at the wheel and the guns, and aim follows the lobby setting.
 - Smoke or flares used by the enemy near the extraction point could call the pickup.
 - Support vehicles, traffic and gun crews near a mortar or jet strike were ordered to patrol like a squad on foot.
 
@@ -142,7 +144,7 @@ Villages hold at most two squads, where co10 adds more the larger the village is
 - **Faster start:** without mods, ammo depots are ready in about 1.5 seconds instead of 5.
 - **Frame rate:** not compared, so we make no claim about it.
 - **Building:** `build.py` runs on Mac, Windows and Linux. co10's `compile.py` is made for Windows.
-- **Testing:** `Tests/run.sh` has 17 test scenarios that run in the real game, all but one of them automatic. co10 has no automatic tests.
+- **Testing:** `Tests/run.sh` has 18 test scenarios that run in the real game, all but one of them automatic. co10 has no automatic tests.
 
 ## Limits of this fork
 
