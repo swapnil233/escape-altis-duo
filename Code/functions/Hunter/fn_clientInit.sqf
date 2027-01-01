@@ -71,3 +71,14 @@ if (isClass (configFile >> "CfgPatches" >> "ace_explosives")) then {
 		};
 	}] call CBA_fnc_addEventHandler;
 };
+
+// The same goes for grenades in ACE's own throwing mode. This event has the values of "FiredMan", and comes
+// when the grenade is primed, so one that is dropped counts as well
+if (isClass (configFile >> "CfgPatches" >> "ace_advanced_throwing")) then {
+	["ace_advanced_throwing_throwFiredXEH", {
+		params ["_thrower"];
+		if (_thrower == player) then {
+			call DUO_fnc_onFired;
+		};
+	}] call CBA_fnc_addEventHandler;
+};
