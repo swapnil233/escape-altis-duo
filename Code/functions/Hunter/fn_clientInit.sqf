@@ -6,8 +6,8 @@ waitUntil {sleep 0.5; !isNil "DUO_maxHearingRange"};
 DUO_nextShotReport = 0;
 
 DUO_fnc_reportExplosion = {
-	params ["_projectile"];
-	private _lastPosition = getPosATL _projectile;
+	// At short range the projectile can be gone before this starts, and a missing one is at the corner of the map
+	params ["_projectile", "_lastPosition"];
 	private _giveUpAt = time + 30;
 
 	while {!isNull _projectile && {time < _giveUpAt}} do {
@@ -41,7 +41,7 @@ DUO_fnc_onFired = {
 		if (_weapon == "Put") then {
 			[_projectile] call DUO_fnc_watchCharge;
 		} else {
-			[_projectile] spawn DUO_fnc_reportExplosion;
+			[_projectile, getPosATL _shooter] spawn DUO_fnc_reportExplosion;
 		};
 	};
 
