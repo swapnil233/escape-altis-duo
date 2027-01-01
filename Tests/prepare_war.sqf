@@ -1,4 +1,4 @@
-// Shared by the tests of the war-torn mode: a hidden player, good weather, and only the squads that the test makes.
+// Shared by the tests of the war-torn mode and edges.sqf: a hidden player, good weather, and only the squads that the test makes.
 call compile preprocessFileLineNumbers "Tests\prepare_player.sqf";
 
 // Without a lobby, Arma fills the other slots with soldiers who would join in

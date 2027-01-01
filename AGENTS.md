@@ -65,6 +65,7 @@ Tests/run.sh rhs fight "-mod=@cba;@ace;@rhsafrf;@rhsusaf;@rhsgref;@rhssaf"
 | `extraction` | Endings, and being picked up by helicopter, boat and car |
 | `world` | Start-up time, how camps are spread out, what the crates hold |
 | `health` | Whether scripts, triggers or groups pile up over ten minutes of play |
+| `edges` | Ambush times, own strikes, the coast, aircraft, interrupted radio calls, stranded support, aim of guards and gunners. Every line says what to expect |
 | `war` | War-torn mode: which army knows what, bodies and noise, gun crews, support and strikes of each army |
 | `clash` | War-torn mode: squads that meet, an ordered attack, a player between both armies |
 | `battles` | War-torn mode over twelve minutes: how often and how near the armies meet, and that nobody blames the players |
@@ -102,6 +103,8 @@ Tests/run.sh rhs fight "-mod=@cba;@ace;@rhsafrf;@rhsusaf;@rhsgref;@rhssaf"
 - **Copying an array of hash maps copies the hash maps too.** `+DUO_headquarters`, or a function that shuffles it, would return headquarters whose changes are lost. Loop over the original.
 - **The gunners of a place have to be on its side.** In the war-torn mode they would shoot their own guards. Templates get the side as their last argument.
 - **`moveInCargo` without a seat number can pick a door seat.** In the Mohawk, two soldiers then got out at the airfield. Use the seat numbers from `fullCrew`.
+- **A waypoint's statement runs after its wait, not on arrival.** A time limit on the march has to include the wait, or ambushes end after a few seconds.
+- **The sea is never far on Altis.** Check `surfaceIsWater` before sending anybody anywhere, or use `DUO_fnc_findLandPosition`. Squads used to swim after boats.
 - **A waypoint that needs an exact position can be impossible to reach.** The spot may be inside a wall. Give it a generous completion radius.
 - **Test squads need the right ground.** Two squads that ignored each other had a hangar between them, and one that crept along was swimming. Check `checkVisibility` and `surfaceIsWater` before blaming the AI.
 - **Without a lobby, Arma fills the empty slots with soldiers** who fight on the players' side. Delete them in tests that count deaths or reports.
