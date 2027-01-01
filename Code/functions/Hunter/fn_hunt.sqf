@@ -17,19 +17,25 @@ private _hasArrived = (_group getVariable ["DUO_arrived", 0]) > 0;
 private _isStillMoving = !_hasArrived && {time < (_group getVariable ["DUO_moveUntil", 0])};
 if (_isStillMoving && {!_isFreshReport}) exitWith {};
 
-private _isAmbushOver = _role == "CUTOFF" && {_hasArrived} && {!_isFreshReport};
-if (_isAmbushOver) then {
+// It waited as long as it was told to, or never found a way to the spot
+private _hadOrders = (_group getVariable ["DUO_moveUntil", 0]) > 0;
+private _isAmbushOver = _hadOrders && {!_isFreshReport};
+private _destination = [];
+if (_role == "CUTOFF" && !_isAmbushOver) then {
+	_destination = [_contact, _searchCentre, _searchRadius, _leader getDir _searchCentre] call DUO_fnc_findPositionAhead;
+};
+// Nobody can lie in wait for players who head out to sea either
+private _canAmbush = _destination isNotEqualTo [] && {!surfaceIsWater _destination};
+if (_role == "CUTOFF" && !_canAmbush) then {
 	_role = "SWEEP";
 	_group setVariable ["DUO_role", _role];
 };
 
-private _destination = [];
 private _waitAtDestination = [4, 8, 14];
 private _speedMode = "NORMAL";
 private _formation = "WEDGE";
 
 if (_role == "CUTOFF") then {
-	_destination = [_contact, _searchCentre, _searchRadius, _leader getDir _searchCentre] call DUO_fnc_findPositionAhead;
 	_waitAtDestination = DUO_ambushTime;
 	_speedMode = "FULL";
 } else {
@@ -70,7 +76,8 @@ private _metresPerSecond = switch (_speedMode) do {
 private _travelTime = (_leader distance2D _destination) / _metresPerSecond;
 _group setVariable ["DUO_orderTime", time];
 _group setVariable ["DUO_arrived", 0];
-_group setVariable ["DUO_moveUntil", time + 45 + _travelTime];
+// Arma finishes a waypoint, and runs its statement, after the wait and not on arrival
+_group setVariable ["DUO_moveUntil", time + 45 + _travelTime + selectMax _waitAtDestination];
 
 private _onArrival = "(group this) setVariable ['DUO_arrived', time]";
 private _waypoint = [_group, _destination, "MOVE", _formation, _speedMode, "AWARE", _onArrival] call A3E_fnc_move;
