@@ -21,6 +21,8 @@ _waypoint setWaypointBehaviour _behaviour;
 _waypoint setWaypointSpeed _speed;
 _waypoint setWaypointFormation _formation;
 _waypoint setWaypointType _type;
+// The waypoint is used again and again, and would keep the waiting time of the last order
+_waypoint setWaypointTimeout [0, 0, 0];
 _waypoint setWaypointCompletionRadius ([10, 25] select (!isNull objectParent leader _group));
 // Arma runs these statements on every player's machine
 _waypoint setWaypointStatements ["true", format ["if (isServer) then {%1};", _onArrival]];
