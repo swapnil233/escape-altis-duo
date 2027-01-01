@@ -28,7 +28,7 @@ The mission itself: break out of the prison, find a map, hack a communications c
 | | co10 Escape | Escape Duo |
 |---|---|---|
 | Radio report | 10 seconds. Kill the soldier on the radio to stop it | 12 seconds, with the same counter |
-| Without a radio report | The sighting stays with that squad | Squads within 300 m hear the shouting and join in |
+| Without a radio report | The sighting stays with that squad | Squads within 300 m hear the shouting and join in, but don't pass it on |
 | Gunshots | Nearby soldiers may notice, but headquarters never hears of it | Heard as far as the weapon is loud, then reported with an error that grows with distance |
 | Suppressors | No special handling | About a tenth of the noise: roughly 65 m instead of 650 m for a 5.56 rifle |
 | Bodies | Never reported | Found and reported |

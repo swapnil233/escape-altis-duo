@@ -95,6 +95,7 @@ DUO_explosionHearingRange = 900;
 	"DUO_maxHearingRange"
 ];
 DUO_shoutRange = 300;                  // squads this close to a fight join it without needing the radio
+DUO_shoutPause = 180;                  // seconds in which a squad that was called does not call others itself
 DUO_hearingError = 0.22;               // metres of error per metre of distance to a shot
 
 // --- War-torn mode: the two enemy sides also fight each other --------------------------
