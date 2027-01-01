@@ -318,6 +318,7 @@ class CfgFunctions
 			class findHunterCandidates {};
 			class findKnownPlayer {};
 			class findKnownRival {};
+			class findLandPosition {};
 			class findPositionAhead {};
 			class flank {};
 			class forgetOldEvents {};

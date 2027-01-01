@@ -6,6 +6,7 @@ private _candidates = _enemyGroups select {
 	private _group = _x;
 	private _isFree = (_group getVariable ["DUO_role", ""]) == "";
 	private _hasRecovered = time > (_group getVariable ["DUO_fallBackUntil", 0]);
+	private _isFleeing = time < (_group getVariable ["DUO_fleeUntil", 0]);
 	private _homeMarker = _group getVariable ["a3e_homeMarker", "noMarker"];
 	private _isStrongEnough = (count ([_group] call DUO_fnc_ableSoldiers)) >= 2;
 
@@ -22,7 +23,7 @@ private _candidates = _enemyGroups select {
 		_isInReach = _isNearHome && {_groupsAtHome > 1};
 	};
 
-	_isFree && {_hasRecovered} && {_isStrongEnough} && {_isInReach}
+	_isFree && {_hasRecovered} && {!_isFleeing} && {_isStrongEnough} && {_isInReach}
 };
 
 [_candidates, [], {(leader _x) distance2D _searchCentre}, "ASCEND"] call BIS_fnc_sortBy

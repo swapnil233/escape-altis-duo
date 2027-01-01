@@ -39,6 +39,7 @@ DUO_alertSteps = [6, 35, 70, 20, 50, 85, 95];
 DUO_recruitRange = 1300;               // roaming groups answer a call within this distance
 DUO_zoneReach = 350;                   // garrison groups only leave their area by this much
 DUO_ambushTime = [70, 110, 160];       // how long a cut-off group lies in wait
+DUO_strikeFleeTime = 75;               // seconds that squads only run when their own side shells the place
 
 // --- Support --------------------------------------------------------------------------
 // What the commander can call for, and the alert each needs. The strongest available goes first

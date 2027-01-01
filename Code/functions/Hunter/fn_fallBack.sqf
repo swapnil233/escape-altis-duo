@@ -18,7 +18,7 @@ private _groupToJoin = _friendlyGroups param [0, grpNull];
 
 private _destination = [];
 if (isNull _groupToJoin) then {
-	private _positionAway = _leader getPos [280, _enemyPosition getDir _leader];
+	private _positionAway = [getPosATL _leader, 280, _enemyPosition getDir _leader] call DUO_fnc_findLandPosition;
 	_destination = [_positionAway, 80, _enemyPosition] call DUO_fnc_findCover;
 } else {
 	_destination = getPosATL leader _groupToJoin;

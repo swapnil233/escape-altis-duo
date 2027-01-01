@@ -19,6 +19,10 @@ if (_isFallingBack) exitWith {
 	[_group, _ableSoldiers] call DUO_fnc_regroup;
 };
 
+// Their own mortars or jets are about to hit the area
+private _isFleeing = time < (_group getVariable ["DUO_fleeUntil", 0]);
+if (_isFleeing) exitWith {};
+
 ([_group, _leader, _ableSoldiers] call DUO_fnc_findKnownPlayer) params ["_enemy", "_enemyPosition"];
 if (!isNull _enemy) then {
 	DUO_lastFight = time;
