@@ -20,12 +20,29 @@ DUO_fnc_reportExplosion = {
 	};
 };
 
+DUO_fnc_isExplosive = {
+	params ["_ammo"];
+	(getNumber (configFile >> "CfgAmmo" >> _ammo >> "explosive")) > 0.3
+};
+
+// A placed charge can lie there for an hour or be picked up again, so only the explosion itself counts
+DUO_fnc_watchCharge = {
+	params ["_charge"];
+	_charge addEventHandler ["Explode", {
+		params ["", "_position"];
+		[ASLToAGL _position, DUO_explosionHearingRange] remoteExecCall ["DUO_fnc_reactToNoise", 2];
+	}];
+};
+
 DUO_fnc_onFired = {
 	params ["_shooter", "_weapon", "_muzzle", "", "_ammo", "", "_projectile"];
 
-	private _isExplosive = (getNumber (configFile >> "CfgAmmo" >> _ammo >> "explosive")) > 0.3;
-	if (_isExplosive) then {
-		[_projectile] spawn DUO_fnc_reportExplosion;
+	if ([_ammo] call DUO_fnc_isExplosive) then {
+		if (_weapon == "Put") then {
+			[_projectile] call DUO_fnc_watchCharge;
+		} else {
+			[_projectile] spawn DUO_fnc_reportExplosion;
+		};
 	};
 
 	private _isGunshot = !(_weapon in ["Throw", "Put"]);
@@ -43,3 +60,14 @@ player addEventHandler ["Respawn", {
 	_newBody removeAllEventHandlers "FiredMan";
 	_newBody addEventHandler ["FiredMan", {call DUO_fnc_onFired}];
 }];
+
+// ACE places charges without "firing" them. Every machine gets this event, but only the one that owns the
+// charge sees it explode, so it is reported once
+if (isClass (configFile >> "CfgPatches" >> "ace_explosives")) then {
+	["ace_explosives_place", {
+		params ["_charge"];
+		if ([typeOf _charge] call DUO_fnc_isExplosive) then {
+			[_charge] call DUO_fnc_watchCharge;
+		};
+	}] call CBA_fnc_addEventHandler;
+};
