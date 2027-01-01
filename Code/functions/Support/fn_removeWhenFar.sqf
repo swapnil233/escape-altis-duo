@@ -2,9 +2,14 @@
 params ["_support"];
 
 private _vehicle = _support get "vehicle";
+private _group = _support get "group";
 private _isAbandoned = ((crew _vehicle) findIf {alive _x}) < 0;
 if (_isAbandoned) exitWith {
-	// Nobody is left to drive it home, so the players may keep it
+	// Nobody is left to drive it home, so the players may keep it. Without the crew on the list of
+	// roaming squads, nothing would ever tell them what to do or delete them
+	if (!isNull _group) then {
+		[_group, "TRACK", _support get "contactId"] call DUO_fnc_releaseToCommander;
+	};
 	_support set ["isFinished", true];
 };
 
@@ -17,7 +22,6 @@ private _playerNearby = (call A3E_fnc_GetPlayers) findIf {
 };
 if (_playerNearby >= 0) exitWith {};
 
-private _group = _support get "group";
 deleteVehicleCrew _vehicle;
 deleteVehicle _vehicle;
 {

@@ -3,8 +3,8 @@ params ["_support"];
 
 // The search time starts on arrival, so slow or distant vehicles get just as long to look around
 private _vehicle = _support get "vehicle";
-private _distanceToGo = _vehicle distance2D (_support getOrDefault ["destination", [0, 0, 0]]);
-if (!(_support get "hasArrived") && {_distanceToGo < 600}) then {
+private _hasDestination = "destination" in _support;
+if (!(_support get "hasArrived") && {_hasDestination} && {(_vehicle distance2D (_support get "destination")) < 600}) then {
 	_support set ["hasArrived", true];
 	_support set ["searchUntil", time + DUO_supportSearchTime];
 };
@@ -21,6 +21,10 @@ private _group = _support get "group";
 private _searchPosition = [_contact, _searchCentre, _searchRadius, "TRACK", leader _group] call DUO_fnc_chooseSearchPosition;
 if (_searchPosition isEqualTo []) then {
 	_searchPosition = _searchCentre;
+};
+private _isOutOfReach = surfaceIsWater _searchPosition && {!(_vehicle isKindOf "Air")};
+if (_isOutOfReach) exitWith {
+	_support set ["nextOrderAt", time + 10];
 };
 
 private _metresPerSecond = 50;
