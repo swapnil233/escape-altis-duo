@@ -108,7 +108,7 @@ Tests/run.sh rhs fight "-mod=@cba;@ace;@rhsafrf;@rhsusaf;@rhsgref;@rhssaf"
 - **A waypoint's statement runs after its wait, not on arrival.** A time limit on the march has to include the wait, or ambushes end after a few seconds.
 - **The sea is never far on Altis.** Check `surfaceIsWater` before sending anybody anywhere, or use `DUO_fnc_findLandPosition`. Squads used to swim after boats.
 - **A waypoint that needs an exact position can be impossible to reach.** The spot may be inside a wall. Give it a generous completion radius.
-- **Test squads need the right ground.** Two squads that ignored each other had a hangar between them, and one that crept along was swimming. Check `checkVisibility` and `surfaceIsWater` before blaming the AI.
+- **Test squads need the right ground.** Two squads that ignored each other had a hangar between them, and one that crept along was swimming. Check `checkVisibility` and `surfaceIsWater` before blaming the AI. `DUO_test_findPlace` finds open sea or dry land.
 - **Without a lobby, Arma fills the empty slots with soldiers** who fight on the players' side. Delete them in tests that count deaths or reports.
 - **The Mac version writes no `.rpt` log.** Test results travel through the player profile, which `Tests/run.sh` restores.
 - **Frame rates from tests are rough.** They depend on the display and on whatever else is running.

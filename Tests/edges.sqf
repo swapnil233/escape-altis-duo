@@ -4,7 +4,10 @@ call compile preprocessFileLineNumbers "Tests\prepare_war.sqf";
 waitUntil {sleep 1; (!isNil "A3E_Zones" && {count A3E_Zones > 305}) || {time > 90}};
 private _side = A3E_VAR_Side_Opfor;
 private _airfield = getPosATL player;
-private _farOutAtSea = [3000, 9500, 0];
+private _farOutAtSea = [[[1000, 1000, 0]], 700, 1] call DUO_test_findPlace;
+// The sea is close to the airfield, so what needs land all around happens here
+private _inland = [[[14470, 16900, 0]], 700, 0] call DUO_test_findPlace;
+(format ["open sea at %1, inland at %2", _farOutAtSea, _inland]) call DUO_test_note;
 
 // --- Everybody aims as the lobby setting says ---
 private _noteAccuracy = {
@@ -135,17 +138,34 @@ if (DUO_test_noises isNotEqualTo []) then {
 
 if (isClass (configFile >> "CfgPatches" >> "ace_advanced_throwing")) then {
 	DUO_test_noises = [];
+	DUO_test_grenade = objNull;
+	["ace_throwableThrown", {
+		params ["", "_grenade"];
+		DUO_test_grenade = _grenade;
+	}] call CBA_fnc_addEventHandler;
 	player addMagazine "HandGrenade";
 	[player] call ace_advanced_throwing_fnc_prepare;
 	// ACE puts the grenade into the hand in one of the next frames
 	sleep 2;
+	private _isInHand = !isNull (player getVariable ["ace_advanced_throwing_activeThrowable", objNull]);
 	[player] call ace_advanced_throwing_fnc_throw;
-	sleep 8;
-	private _throwDistance = -1;
-	if (DUO_test_noises isNotEqualTo []) then {
-		_throwDistance = round (((DUO_test_noises # 0) # 0) distance2D player);
+	private _thrownAt = time;
+	waitUntil {!isNull DUO_test_grenade || {time - _thrownAt > 3}};
+	private _lastPosition = [];
+	while {!isNull DUO_test_grenade && {time - _thrownAt < 12}} do {
+		_lastPosition = getPosATL DUO_test_grenade;
+		sleep 0.05;
 	};
-	(format ["grenade thrown with ACE: grenades left=%1 (0), heard=%2 (1), %3 m away (not -1)", {_x == "HandGrenade"} count magazines player, count DUO_test_noises, _throwDistance]) call DUO_test_note;
+	sleep 1;
+	if (_isInHand && {_lastPosition isNotEqualTo []}) then {
+		private _error = -1;
+		if (DUO_test_noises isNotEqualTo []) then {
+			_error = round (((DUO_test_noises # 0) # 0) distance2D _lastPosition);
+		};
+		(format ["grenade thrown with ACE: exploded %1 m from the player (under 60), heard=%2 (1), %3 m from where it exploded (0 to 3, -1 means not heard)", round (_lastPosition distance2D player), count DUO_test_noises, _error]) call DUO_test_note;
+	} else {
+		(format ["grenade thrown with ACE: NOT TESTED, in the hand=%1, left the hand=%2", _isInHand, _lastPosition isNotEqualTo []]) call DUO_test_note;
+	};
 };
 DUO_fnc_reactToNoise = _reactToNoise;
 
@@ -208,8 +228,9 @@ waitUntil {sleep 0.5; DUO_test_radioResult != ""};
 player setCaptive true;
 
 // --- An airdrop that never gets to its drop point still lets its squad out ---
+player setPosATL _inland;
 call DUO_test_clearArea;
-[DUO_test_headquarters, _airfield getPos [600, 90], 30, "SIGHT"] call DUO_fnc_reportContact;
+[DUO_test_headquarters, _inland getPos [300, 90], 30, "SIGHT"] call DUO_fnc_reportContact;
 ((DUO_test_headquarters get "contacts") # 0) set ["velocity", [1.5, 0, 0]];
 [DUO_test_headquarters, "AIRDROP"] call DUO_fnc_callSupport;
 DUO_test_headquarters set ["nextSupport", time + 10000];
@@ -225,19 +246,25 @@ if (_airdropIndex >= 0) then {
 	setAccTime 1;
 	(format ["stranded airdrop: squad released=%1 (true) after %2 s, %3 alive, state=%4 (LEAVING)", !(_squad getVariable ["DUO_exempt", true]), round (time - _strandedAt), {alive _x} count units _squad, _airdrop get "state"]) call DUO_test_note;
 } else {
-	"stranded airdrop: none was sent" call DUO_test_note;
+	"stranded airdrop: NOT TESTED, none was sent" call DUO_test_note;
 };
 
 // --- An ambush lasts as long as it should, and then turns into a search ---
 call DUO_test_clearArea;
 DUO_ambushTime = [120, 120, 120];
-private _ambushers = [_side, _airfield getPos [300, 0], 4] call DUO_test_spawnSquad;
-[DUO_test_headquarters, _airfield, 30, "SOUND"] call DUO_fnc_reportContact;
+private _ambushers = [_side, _inland getPos [300, 0], 4] call DUO_test_spawnSquad;
+[DUO_test_headquarters, _inland, 30, "SOUND"] call DUO_fnc_reportContact;
 DUO_test_headquarters set ["alert", 100];
 [_ambushers, "CUTOFF", ((DUO_test_headquarters get "contacts") # 0) get "id"] call DUO_fnc_assignRole;
 setAccTime 4;
 private _startedAt = time;
 waitUntil {sleep 0.5; (_ambushers getVariable ["DUO_moveUntil", 0]) > 0 || {time - _startedAt > 40}};
+private _firstRole = _ambushers getVariable ["DUO_role", ""];
+if (_firstRole != "CUTOFF") exitWith {
+	setAccTime 1;
+	(format ["ambush: NOT TESTED, the squad got %1 instead of CUTOFF", _firstRole]) call DUO_test_note;
+	"scenario finished" call DUO_test_note;
+};
 private _ambushOrder = _ambushers getVariable ["A3E_orderNumber", 0];
 private _arrivedAt = -1;
 waitUntil {

@@ -46,8 +46,12 @@ private _isEnemy = {
 
 private _noteFlankers = {
 	params ["_squad"];
-	(_squad getVariable ["DUO_flankers", []]) apply {
-		private _metresToGo = round (_x distance2D (expectedDestination _x # 0));
+	private _livingFlankers = (_squad getVariable ["DUO_flankers", []]) select {
+		alive _x
+	};
+	_livingFlankers apply {
+		(expectedDestination _x) params [["_goal", getPosATL _x]];
+		private _metresToGo = round (_x distance2D _goal);
 		format ["flanker bearing=%1 speed=%2 togo=%3 m", round (player getDir _x), round speed _x, _metresToGo]
 	}
 };
