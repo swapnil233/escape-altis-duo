@@ -132,6 +132,21 @@ if (DUO_test_noises isNotEqualTo []) then {
 	_noiseDistance = round (((DUO_test_noises # 0) # 0) distance2D _chargePlace);
 };
 (format ["charges: heard after one was removed=%1 (0), after the other exploded 35 s later=%2 (1), %3 m from where it lay (about 0)", _noisesAfterRemoval, count DUO_test_noises, _noiseDistance]) call DUO_test_note;
+
+if (isClass (configFile >> "CfgPatches" >> "ace_advanced_throwing")) then {
+	DUO_test_noises = [];
+	player addMagazine "HandGrenade";
+	[player] call ace_advanced_throwing_fnc_prepare;
+	// ACE puts the grenade into the hand in one of the next frames
+	sleep 2;
+	[player] call ace_advanced_throwing_fnc_throw;
+	sleep 8;
+	private _throwDistance = -1;
+	if (DUO_test_noises isNotEqualTo []) then {
+		_throwDistance = round (((DUO_test_noises # 0) # 0) distance2D player);
+	};
+	(format ["grenade thrown with ACE: grenades left=%1 (0), heard=%2 (1), %3 m away (not -1)", {_x == "HandGrenade"} count magazines player, count DUO_test_noises, _throwDistance]) call DUO_test_note;
+};
 DUO_fnc_reactToNoise = _reactToNoise;
 
 // --- Squads run from their own strike, and a new report does not send them back ---

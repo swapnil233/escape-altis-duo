@@ -65,7 +65,7 @@ Tests/run.sh rhs fight "-mod=@cba;@ace;@rhsafrf;@rhsusaf;@rhsgref;@rhssaf"
 | `extraction` | Endings, and being picked up by helicopter, boat and car |
 | `world` | Start-up time, how camps are spread out, what the crates hold |
 | `health` | Whether scripts, triggers or groups pile up over ten minutes of play |
-| `edges` | Ambush times, own strikes, the coast, aircraft, interrupted radio calls, stranded support, shouts, placed charges, aim of guards and gunners. Every line says what to expect |
+| `edges` | Ambush times, own strikes, the coast, aircraft, interrupted radio calls, stranded support, shouts, charges and ACE grenades, aim of guards and gunners. Every line says what to expect |
 | `boats` | Patrol boats: whether every area has water, where they appear, who is on board, whether they keep moving, when they go away |
 | `war` | War-torn mode: which army knows what, bodies and noise, gun crews, support and strikes of each army |
 | `clash` | War-torn mode: squads that meet, an ordered attack, a player between both armies |
@@ -91,7 +91,7 @@ Tests/run.sh rhs fight "-mod=@cba;@ace;@rhsafrf;@rhsusaf;@rhsgref;@rhssaf"
 - **RHS and base game numbers differ.** RHS rifles have a much lower `audibleFire`, so the enemy was nearly deaf. Compare real values from both before relying on a config number.
 - **A waypoint can undo unit orders.** One with its own behaviour put flankers back into slow combat movement. Use `"UNCHANGED"` when units have special orders.
 - **Arma's soldiers stop to shoot whenever they have a target.** Flanking and retreating only work with targeting switched off. `fn_restoreNormalBehaviour.sqf` switches it back on.
-- **ACE places charges without firing them,** so `FiredMan` never sees them. `fn_clientInit.sqf` listens to ACE's own event for that.
+- **ACE places charges and throws grenades (Shift+G) without firing them,** so `FiredMan` never sees them. `fn_clientInit.sqf` listens to ACE's own events for that.
 - **Aircrews hardly ever notice people on foot.** `fn_lookForPlayers.sqf` makes up for that.
 - **`stance` is `"UNDEFINED"` inside vehicles,** so conditions on it leave out crews.
 - **The player list can be empty** when everybody is dead. Handle that before using a position from it.
