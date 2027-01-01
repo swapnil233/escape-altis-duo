@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "a3ref": {
+      "command": "npx",
+      "args": ["-y", "a3ref-mcp@0.4.0"]
+    }
+  }
+}

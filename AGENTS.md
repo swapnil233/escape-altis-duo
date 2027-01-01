@@ -37,6 +37,13 @@ Check every change against these:
 
 Functions starting with `DUO_fnc_` belong to this fork, `A3E_fnc_` to co10. Changes inside co10's files carry an `// Escape Duo:` comment that says why, which helps when merging from upstream.
 
+## Check SQF with [a3ref](https://wiki.arma3.io/mcp.html) over MCP
+
+1. When a command, `BIS_fnc_*` function or event handler is unfamiliar, use `get` to check its arguments, return value and locality. Use `search` first if you need the name. For `DUO_fnc_*` and `A3E_fnc_*`, check the implementation in `Code/`.
+2. After editing SQF, pass the source text of each changed file to `lint_sqf` as `code`. Fix new errors and rerun it. Explain any remaining findings.
+
+If `/mcp` doesn't show `a3ref`, check for Node.js 18+ and `npx` on PATH. Codex loads the configuration in trusted projects. Claude Code prompts for approval. If the server or wiki is unreachable, report which checks you skipped and continue with the build and game tests below.
+
 ## Build and test
 
 ```
