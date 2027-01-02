@@ -1,5 +1,6 @@
 /* Keeps a number of groups on the move around the players: removes the ones left behind and adds
-   at most one new group per call. Called every few seconds by the scheduler. */
+   at most one new group per call. Called every few seconds by the scheduler. _positionMode is a mode of
+   A3E_fnc_GetCircularSpawnPos, or code that returns a position itself. */
 params ["_listName", "_maximum", "_positionMode", "_maySpawn", "_spawnGroup"];
 
 // With everybody dead there is no position to spawn around
@@ -17,7 +18,12 @@ if (_isMissionStart) then {
 	_minimumDistance = _minimumDistance / 2;
 	_maximumDistance = _maximumDistance / 2;
 };
-private _position = [_minimumDistance, _maximumDistance, _positionMode] call A3E_fnc_GetCircularSpawnPos;
+private _position = [];
+if (_positionMode isEqualType {}) then {
+	_position = [] call _positionMode;
+} else {
+	_position = [_minimumDistance, _maximumDistance, _positionMode] call A3E_fnc_GetCircularSpawnPos;
+};
 if (_position isEqualTo []) exitWith {};
 
 private _group = [_position] call _spawnGroup;

@@ -17,6 +17,8 @@ if (_buildingChance < 0) then {
 };
 
 [_group, _routine] call A3E_fnc_SetTaskState;
+// They would stare for ever at the place where they once heard a shot
+(units _group) doWatch objNull;
 if (_homeMarker == "noMarker") then {
 	_homeMarker = _group getVariable ["a3e_homeMarker", "noMarker"];
 } else {

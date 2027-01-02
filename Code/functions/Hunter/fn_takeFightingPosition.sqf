@@ -7,10 +7,16 @@ private _leader = leader _group;
 private _isRoaming = (_group getVariable ["a3e_homeMarker", "noMarker"]) == "noMarker";
 private _isAttacking = ([_group] call A3E_fnc_GetTaskState) == "ATTACK";
 private _fightingDistance = [220, 120] select _isAttacking;
-private _isClosingIn = (_isRoaming || _isAttacking) && {(_leader distance2D _enemyPosition) > (_fightingDistance + 80)};
+private _closerPosition = _enemyPosition getPos [_fightingDistance, _enemyPosition getDir _leader];
+private _isClosingIn = (_isRoaming || _isAttacking)
+	&& {(_leader distance2D _enemyPosition) > (_fightingDistance + 80)}
+	// They would swim after players in a boat
+	&& {!surfaceIsWater _closerPosition};
 private _isAlreadyHolding = _group getVariable ["DUO_holding", false];
 
 if (_isClosingIn || {!_isAlreadyHolding}) then {
+	// A new order, so that A3E_fnc_occupyBuilding does not send them into a house in the middle of the fight
+	_group setVariable ["A3E_orderNumber", (_group getVariable ["A3E_orderNumber", 0]) + 1];
 	if (count waypoints _group <= 1) then {
 		_group addWaypoint [getPosATL _leader, 0];
 	};
@@ -20,7 +26,6 @@ if (_isClosingIn || {!_isAlreadyHolding}) then {
 	private _fightingPosition = getPosATL _leader;
 	private _waypointType = "HOLD";
 	if (_isClosingIn) then {
-		private _closerPosition = _enemyPosition getPos [_fightingDistance, _enemyPosition getDir _leader];
 		_fightingPosition = [_closerPosition, 60, _enemyPosition] call DUO_fnc_findCover;
 		_waypointType = "MOVE";
 	};

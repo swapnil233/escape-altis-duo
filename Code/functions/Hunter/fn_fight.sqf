@@ -28,6 +28,12 @@ if (_isNewFight) then {
 [_group, _enemyPosition] call DUO_fnc_takeFightingPosition;
 
 ([_group, _ableSoldiers, _enemyPosition] call DUO_fnc_splitForFlanking) params ["_baseOfFire", "_flankers"];
+// Nobody can get round the side of an aircraft, and flankers hold their fire
+private _isFlying = _enemy isKindOf "Air" && {!isTouchingGround _enemy};
+if (_isFlying) then {
+	_baseOfFire = _ableSoldiers;
+	_flankers = [];
+};
 private _tactic = "FIX";
 if (_baseOfFire isEqualTo []) then {
 	_tactic = "FLANK";
@@ -38,7 +44,7 @@ _group setVariable ["DUO_tacticTime", time];
 private _aimPosition = AGLToASL (_enemyPosition vectorAdd [0, 0, 0.8]);
 {
 	_x doWatch _enemyPosition;
-	if (_enemyDistance > 30 && {random 1 < 0.75}) then {
+	if (!_isFlying && {_enemyDistance > 30} && {random 1 < 0.75}) then {
 		_x doSuppressiveFire _aimPosition;
 	};
 } forEach _baseOfFire;

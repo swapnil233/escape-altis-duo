@@ -22,6 +22,8 @@ This is the short version. [DIFFERENCES.md](DIFFERENCES.md) compares the two poi
 - Now and then an aircraft passes on a routine flight, or a civilian car turns out to be full of enemies.
 - Nobody reports a player who is down.
 
+**An armed patrol boat may be off the coast.** Its crew calls in what it sees, like any squad. Two players meet one at a time, with at least a quarter of an hour between two new ones. Larger teams can meet two, and sooner.
+
 **Squads fight as squads.** Part of a squad pins you while the rest goes round the side that hides them best. Small squads team up. A beaten squad throws smoke, falls back and joins another.
 
 **Clever does not mean deadly.** Aim and tactics are set separately, so a higher difficulty does not turn everyone into a sniper.
@@ -40,10 +42,11 @@ This is the short version. [DIFFERENCES.md](DIFFERENCES.md) compares the two poi
 
 **Old bugs are fixed.** These came with co10's version:
 
-- Enemies were four to five times as accurate when you came back to a place. Their aim now always follows the lobby setting.
+- Prison guards and the gunners of fixed guns ignored the lobby setting for skill, and so did everybody when you came back to a place. They were several times as accurate. Aim now always follows the setting.
 - Squads on your trail vanished when you got about 900 m away from their village. Now they keep coming.
 - The main army never patrolled villages, only the local forces did.
 - Civilians ignored shots or ran towards them, never managed to report war criminals, and counted as your victims when the enemy killed them.
+- Enemy smoke or flares near the extraction point could call the pickup before you got there.
 - Escaping with a war crime record could still end as a normal win.
 
 All the numbers are in `Code/duo_config.sqf`.

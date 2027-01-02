@@ -8,6 +8,8 @@ DUO_scaledSettings = [
 	// Name                          2 players  10 players
 	["A3E_MaxAmbientAIGroups",       6,         12],     // roaming squads
 	["A3E_MaxMilitaryTrafficGroups", 2,         4],      // military vehicles on the roads
+	["DUO_maxPatrolBoats",           1,         2],      // armed boats off the coast
+	["DUO_patrolBoatPause",          900,       450],    // seconds between two new patrol boats
 	["DUO_maxInfantry",              36,        90],     // no roaming squad spawns above this many enemies within 2 km
 	["DUO_quietAfterFight",          240,       60],     // seconds without new roaming squads after a fight
 	["DUO_armorGrace",               1200,      600],    // seconds before armour may roam if nobody carries a launcher
@@ -25,6 +27,8 @@ call DUO_fnc_scaleToPlayers;
 DUO_maxVillageSquads = 2;
 A3E_MinSpawnCircleDistance = 900;
 A3E_MaxSpawnCircleDistance = 1500;
+DUO_patrolBoatDistance = [1000, 1600]; // metres between players and a new patrol boat, which also has to be out of sight
+DUO_patrolBoatDepth = 3;               // metres of water that patrol boats look for
 
 // --- Shared picture of the players ----------------------------------------------------
 DUO_contactLifetime = 420;             // seconds until an old sighting is forgotten
@@ -39,6 +43,7 @@ DUO_alertSteps = [6, 35, 70, 20, 50, 85, 95];
 DUO_recruitRange = 1300;               // roaming groups answer a call within this distance
 DUO_zoneReach = 350;                   // garrison groups only leave their area by this much
 DUO_ambushTime = [70, 110, 160];       // how long a cut-off group lies in wait
+DUO_strikeFleeTime = 75;               // seconds that squads only run when their own side shells the place
 
 // --- Support --------------------------------------------------------------------------
 // What the commander can call for, and the alert each needs. The strongest available goes first
@@ -90,6 +95,7 @@ DUO_explosionHearingRange = 900;
 	"DUO_maxHearingRange"
 ];
 DUO_shoutRange = 300;                  // squads this close to a fight join it without needing the radio
+DUO_shoutPause = 180;                  // seconds in which a squad that was called does not call others itself
 DUO_hearingError = 0.22;               // metres of error per metre of distance to a shot
 
 // --- War-torn mode: the two enemy sides also fight each other --------------------------

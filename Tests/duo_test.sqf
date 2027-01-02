@@ -49,6 +49,8 @@ private _script = switch (DUO_test_phase) do {
 	case "extraction": {"Tests\extraction.sqf"};
 	case "world": {"Tests\world.sqf"};
 	case "health": {"Tests\health.sqf"};
+	case "edges": {"Tests\edges.sqf"};
+	case "boats": {"Tests\boats.sqf"};
 	case "war": {"Tests\war.sqf"};
 	case "clash": {"Tests\clash.sqf"};
 	case "battles": {"Tests\battles.sqf"};

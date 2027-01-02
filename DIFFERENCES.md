@@ -21,14 +21,14 @@ Compared with co10's `master` at commit `f006a4c` (21 December 2026). "co10" bel
 
 ## What stays the same
 
-The mission itself: break out of the prison, find a map, hack a communications centre, reach the extraction point and call for pickup with smoke. Ammo depots, motor pools, mortar sites, crash sites, roadblocks, patrol boats, intel, traps, civilians, weather and local statistics are all still there.
+The mission itself: break out of the prison, find a map, hack a communications centre, reach the extraction point and call for pickup with smoke. Ammo depots, motor pools, mortar sites, crash sites, roadblocks, intel, traps, civilians, weather and local statistics are all still there.
 
 ## How the enemy finds you
 
 | | co10 Escape | Escape Duo |
 |---|---|---|
 | Radio report | 10 seconds. Kill the soldier on the radio to stop it | 12 seconds, with the same counter |
-| Without a radio report | The sighting stays with that squad | Squads within 300 m hear the shouting and join in |
+| Without a radio report | The sighting stays with that squad | Squads within 300 m hear the shouting and join in, but don't pass it on |
 | Gunshots | Nearby soldiers may notice, but headquarters never hears of it | Heard as far as the weapon is loud, then reported with an error that grows with distance |
 | Suppressors | No special handling | About a tenth of the noise: roughly 65 m instead of 650 m for a 5.56 rifle |
 | Bodies | Never reported | Found and reported |
@@ -100,6 +100,7 @@ Both versions match squad size to the team by default. co10 keeps everything els
 |---|---|---|---|
 | Roaming squads | 15 | 6 | 12 |
 | Military vehicles on the roads | 3 | 2 | 4 |
+| Patrol boats off the coast | One per area, but none on Altis | 1 | 2 |
 | Squads hunting at once | No fixed limit | 3 | 7 |
 | Places the enemy keeps track of | No limit | 3 | 5 |
 | Support at once | No limit | 1 | 3 |
@@ -122,6 +123,7 @@ Villages hold at most two squads, where co10 adds more the larger the village is
 ## Bugs of co10 fixed here
 
 - Enemies were four to five times as accurate on your second visit to a place, whatever the lobby setting.
+- Prison guards and the gunners of fixed guns never followed the lobby setting at all.
 - Squads on your trail were deleted about 900 m from their village.
 - The main army never patrolled villages.
 - A squad that had been sent into a building could freeze later, in the middle of a hunt.
@@ -131,6 +133,9 @@ Villages hold at most two squads, where co10 adds more the larger the village is
 - One piece of intel could be spent twice on the same place.
 - Roadblocks on dead-end roads were left half built, and the roadblock settings did nothing.
 - Traps could hang the game far out at sea.
+- Patrol boats never appeared on Altis, because the script skipped all 43 areas there. Now they do. They appear out of sight, with soldiers only at the wheel and the guns, and aim follows the lobby setting.
+- Smoke or flares used by the enemy near the extraction point could call the pickup.
+- Support vehicles, traffic and gun crews near a mortar or jet strike were ordered to patrol like a squad on foot.
 
 ## Performance and code
 
@@ -139,7 +144,7 @@ Villages hold at most two squads, where co10 adds more the larger the village is
 - **Faster start:** without mods, ammo depots are ready in about 1.5 seconds instead of 5.
 - **Frame rate:** not compared, so we make no claim about it.
 - **Building:** `build.py` runs on Mac, Windows and Linux. co10's `compile.py` is made for Windows.
-- **Testing:** `Tests/run.sh` has 16 test scenarios that run in the real game, all but one of them automatic. co10 has no automatic tests.
+- **Testing:** `Tests/run.sh` has 18 test scenarios that run in the real game, all but one of them automatic. co10 has no automatic tests.
 
 ## Limits of this fork
 

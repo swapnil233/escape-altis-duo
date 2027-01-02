@@ -53,6 +53,7 @@ for "_guardNumber" from 1 to _guardCount do {
 	private _group = _guardGroups # (count _guardGroups - 1);
 	private _guard = _group createUnit [selectRandom a3e_arr_Escape_StartPositionGuardTypes, _position, [], 0, "FORM"];
 	_guard setUnitRank "CAPTAIN";
+	[_guard] call DUO_fnc_setSoldierSkill;
 	[_guard] call _takeEquipment;
 };
 {

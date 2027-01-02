@@ -3,6 +3,10 @@ params ["_support"];
 
 private _aircraft = _support get "vehicle";
 if ([_aircraft] call DUO_fnc_isAircraftLost) exitWith {
+	private _group = _support get "group";
+	if (!isNull _group) then {
+		[_group, "TRACK", -1] call DUO_fnc_releaseToCommander;
+	};
 	_support set ["isFinished", true];
 };
 if ((_support get "state") == "LEAVING") exitWith {

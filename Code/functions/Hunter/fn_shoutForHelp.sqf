@@ -1,6 +1,9 @@
 /* Squads close enough to hear the shouting join in a few seconds later. */
 params ["_group", "_enemy"];
 
+// A squad that was called itself does not pass the shout on, or it would travel from squad to squad
+if (time < (_group getVariable ["DUO_calledUntil", 0])) exitWith {};
+
 private _leader = leader _group;
 private _friendlySides = ([side _group] call DUO_fnc_findHeadquarters) get "sides";
 private _squadsInEarshot = ([_friendlySides] call DUO_fnc_enemyGroups) select {
@@ -9,6 +12,7 @@ private _squadsInEarshot = ([_friendlySides] call DUO_fnc_enemyGroups) select {
 };
 
 {
+	_x setVariable ["DUO_calledUntil", time + DUO_shoutPause];
 	[_x, _enemy] spawn {
 		params ["_squad", "_enemy"];
 		sleep (3 + random 4);

@@ -2,9 +2,10 @@
    support, and the strongest kind that the alert allows goes first. */
 params ["_headquarters"];
 
-// Both armies of the war-torn mode share this limit, so that the players never face twice as much
+// Both armies of the war-torn mode share this limit, so that the players never face twice as much.
+// A truck that gets stuck on its way home must not keep everything else away
 private _calledSupport = DUO_support select {
-	!(_x get "isRoutine")
+	!(_x get "isRoutine") && {(_x get "state") != "LEAVING"}
 };
 if (time < (_headquarters get "nextSupport") || {count _calledSupport >= DUO_maxSupport}) exitWith {""};
 if ((call A3E_fnc_GetPlayers) isEqualTo []) exitWith {""};

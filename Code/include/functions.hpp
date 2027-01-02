@@ -235,6 +235,17 @@ class CfgFunctions
 	};
 	class DUO
 	{
+		class AI
+		{
+			class patrolCoast {};
+		};
+		class Spawning
+		{
+			class findBoatPosition {};
+			class findDeepWater {};
+			class patrolBoats {};
+			class spawnPatrolBoat {};
+		};
 		class Support
 		{
 			class addSupport {};
@@ -271,6 +282,7 @@ class CfgFunctions
 			class sendSearchAircraft {};
 			class sendSquadOnFoot {};
 			class sendTruck {};
+			class sideOfType {};
 			class soldierTypes {};
 			class unload {};
 			class updateAircraft {};
@@ -318,6 +330,7 @@ class CfgFunctions
 			class findHunterCandidates {};
 			class findKnownPlayer {};
 			class findKnownRival {};
+			class findLandPosition {};
 			class findPositionAhead {};
 			class flank {};
 			class forgetOldEvents {};

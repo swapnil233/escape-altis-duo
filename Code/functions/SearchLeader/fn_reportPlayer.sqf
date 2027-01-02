@@ -20,7 +20,7 @@ if (_isOnFoot) then {
 	[_reporter, "acts_listeningtoradio_loop"] remoteExec ["playMoveNow", _reporter];
 };
 
-private _finishedAt = time + (missionNamespace getVariable ["A3E_var_ReportTime", 10]);
+private _finishedAt = time + (missionNamespace getVariable ["A3E_var_ReportTime", DUO_radioDelay]);
 waitUntil {
 	sleep 1;
 	!alive _reporter || {time >= _finishedAt}
@@ -35,6 +35,10 @@ if (_wasInterrupted) exitWith {
 };
 if (_isOnFoot) then {
 	[_reporter, "acts_listeningtoradio_out"] remoteExec ["playMoveNow", _reporter];
+};
+// Meanwhile the player may have gone down, or left the game
+if (!alive _player || {captive _player}) exitWith {
+	"STOPPED"
 };
 [_reporter, _player] call A3E_fnc_recordSighting;
 "REPORTED"

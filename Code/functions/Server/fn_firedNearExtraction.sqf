@@ -1,6 +1,10 @@
-/* Something was fired or thrown at an extraction point. Smoke, a flare or a chemlight calls the extraction. */
+/* Something was fired or thrown at an extraction point. Smoke, a flare or a chemlight of the players'
+   side calls the extraction. */
 params ["_markerNumber", "_extractionType", "_firedNearEvent"];
 _firedNearEvent params ["_extractionPoint", "_shooter", "_distance", "_weapon", "_muzzle", "_mode", "_ammo"];
+
+// Enemies use smoke and flares too, and would call the helicopters while the players are still far away
+if ((side group _shooter) != A3E_VAR_Side_Blufor) exitWith {};
 
 private _parentTypes = [configFile >> "CfgAmmo" >> _ammo, true] call BIS_fnc_returnParents;
 private _signals = ["SmokeShell", "Chemlight_base", "FlareBase", "SmokeLauncherAmmo"];

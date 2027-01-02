@@ -6,8 +6,9 @@ private _knowledge = _reporter targetKnowledge (vehicle _reported);
 private _seenAt = _knowledge # 6;
 private _error = _knowledge # 5;
 if (_seenAt isEqualTo [0, 0, 0]) then {
-	_seenAt = getPosASL _reported;
 	_error = 60;
+	// Only roughly, because nobody is ever told where the players really are
+	_seenAt = _reported getPos [random _error, random 360];
 };
 
 private _headquarters = [side group _reporter] call DUO_fnc_findHeadquarters;
