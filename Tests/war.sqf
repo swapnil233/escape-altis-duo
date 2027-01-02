@@ -94,6 +94,8 @@ private _makeNoise = {
 // Support belongs to the army that calls it. Armour and attack helicopters normally have to wait
 DUO_fnc_isArmourAllowed = {true};
 DUO_fnc_isGunshipAllowed = {true};
+// East of the airfield is the sea, and no airdrop goes there
+player setPosATL ([[[14470, 16900, 0]], 700, 0] call DUO_test_findPlace);
 {
 	private _headquarters = _x;
 	call DUO_test_clearArea;
@@ -112,6 +114,9 @@ DUO_fnc_isGunshipAllowed = {true};
 			};
 			private _support = _sentSupport param [(count _sentSupport - 1) max 0, createHashMap];
 			private _vehicle = _support getOrDefault ["vehicle", objNull];
+			if (isNull _vehicle) then {
+				(format ["%1 of %2: FAILED, nothing was sent", _type, (_headquarters get "sides") # 0]) call DUO_test_note;
+			};
 			private _crewSides = [];
 			{
 				_crewSides pushBackUnique side group _x;
